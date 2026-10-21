@@ -1,5 +1,14 @@
 # 总配置与型号预设 · Profiles and presets
 
+## 新版入口与设备管理 / Updated navigation and devices
+
+- 自动调节提升为独立侧栏入口，包含预设与调节、设备与接入、历史记录；提供连接、发现、Wi-Fi 向导和硬件选购兼容说明。
+- 已保存设备逐条显示，支持重命名和确认删除。同名设备以 ID/地址区分；重命名保留身份和历史，删除非当前设备不打断当前规则，删除当前设备停止自动调节。删除不重置硬件、不清除历史或无线绑定。
+- AUTO 增加 CH55xDuino USB 标识（1209:C550）候选，仍须通过 FC 身份握手才接受；不同 USB 标识可手动指定 COM 端口。
+- Promote automatic adjustment to its own sidebar page with presets, device onboarding and history. Rename or remove individual sources, preserving identity/history on rename and stopping automation when its active source is removed. Inactive deletion leaves the current rule running; removal does not reset hardware or erase bindings/history.
+- AUTO includes CH55xDuino USB 1209:C550 candidates, still requiring a valid FC handshake. Other USB identifiers require an explicit COM port.
+
+
 [返回目录 / Home](https://github.com/chuanjianghe1024-cmd/FluentControl/wiki/Home)
 
 ## 中文
@@ -51,3 +60,13 @@ Application/game labels are descriptive filters, not automatic app-switch rules.
 v0.3.135 的设置 → 自动调节预设：原生 RP2040 USB / HTTP 光照订阅、独立的 lux/24 小时曲线、按地区/坐标计算日出日落，以及 FC 明暗主题。默认关闭，明确启用后会调整选定屏幕；HTTP 支持相同协议的真实或模拟数据。可设置 0.2 秒至 24 小时采样间隔，并独立保存最多 64 MiB 本地历史。Windows/WinUI/MSI/Setup 自动化已通过，实体联调、真实显示器和混合 DPI 未确认；C3/CH552 固件、HID/BLE、FC 刷写与偏好学习尚未实现。参见[使用与格式](https://github.com/chuanjianghe1024-cmd/FluentControl/blob/main/docs/adaptive-presets.md)。
 
 In v0.3.135, Settings → Adaptive presets supports native RP2040 USB and HTTP light-data subscriptions, lux/time curves, local sunrise/sunset calculation and FC themes. Off by default; enabling adjusts the selected display. Real and simulated HTTP feeds share one schema. Sampling supports 0.2 seconds to 24 hours, with independent local history capped at 64 MiB. Windows/WinUI/MSI/Setup automation passed; physical integration, real displays and mixed DPI remain unverified. C3/CH552 firmware, HID/BLE, flashing from FC and learning are not implemented.
+
+### 开发版更新（未发布） / Unreleased update
+
+光照调节改为区间固定亮度，达到下一阈值才跳档；柱状编辑器对应档位，历史记录另有按时间排列的折线图及数值列表，断线处留空。可勾选多台显示器共用规则。升级会备份旧配置，保留阈值和目标，暂停旧光照自动调节供检查后重新开启；时间曲线不变。
+
+Ambient adjustment uses fixed bands and jumps at the next threshold. Bars edit those bands; a separate history line chart and value list show recorded samples with gaps. Multiple displays can share a rule. Migration backs up existing settings, preserves thresholds and targets, and pauses legacy ambient automation for review; clock curves are unchanged.
+
+开发版配网入口为「Wi-Fi 配网向导」：保持 USB 连接、关闭 Thonny，选择设备和 2.4 GHz 网络，输入密码后点下一步。向导自动保存绑定、等候 IP 并验证签名光照读数，成功后点完成切换到无线订阅。失败时提供重试；不会自动开启调光。旧「USB 设备设置与配网」保留用于管理。
+
+The unreleased Wi-Fi setup wizard guides device selection, 2.4 GHz network and password entry, connection polling and authenticated light-read verification. Keep USB connected and Thonny closed. Finish selects the wireless subscription without enabling brightness automation. Verification failures can be retried; the original USB management dialog remains available.
